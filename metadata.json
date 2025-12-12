@@ -1,0 +1,9 @@
+{
+  "name": "NEXA - AI Companion",
+  "description": "Always-on, multimodal, emotional AI companion powered by Gemini.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
