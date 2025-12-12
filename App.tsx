@@ -108,13 +108,15 @@ export default function App() {
         case 'searchWeb':
              if (aiRef.current) {
                  try {
-                    const searchModel = aiRef.current.getGenerativeModel({ 
+                    const searchRes = await aiRef.current.models.generateContent({
                         model: "gemini-2.5-flash",
-                        tools: [{googleSearch: {}}]
+                        contents: [{ role: 'user', parts: [{ text: args.query }] }],
+                        config: {
+                          tools: [{googleSearch: {}}]
+                        }
                     });
-                    const searchRes = await searchModel.generateContent({ contents: [{ role: 'user', parts: [{ text: args.query }] }] });
-                    const searchAnswer = searchRes.response.text();
-                    result = { result: searchAnswer };
+                    const searchAnswer = searchRes.text;
+                    result = { result: searchAnswer || "No results found." };
                  } catch (e) {
                      console.error("Search failed", e);
                      result = { result: "I could not complete the web search at this moment." };
@@ -364,7 +366,7 @@ export default function App() {
       <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
         
         {/* Left Panel: Dashboard */}
-        <div className="lg:col-span-1 space-y-6 flex flex-col h-full overflow-y-auto pb-20 lg:pb-0">
+        <div className="lg:col-span-1 min-w-0 space-y-6 flex flex-col h-full overflow-y-auto pb-20 lg:pb-0">
           <header className="flex justify-between items-center mb-4">
             <div>
                <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
@@ -385,7 +387,7 @@ export default function App() {
         </div>
 
         {/* Center Panel: The AI Core */}
-        <div className="lg:col-span-1 flex flex-col items-center justify-center min-h-[500px] relative">
+        <div className="lg:col-span-1 min-w-0 flex flex-col items-center justify-center min-h-[500px] relative">
            
            {/* Visualizer */}
            <div className="relative w-full aspect-square flex items-center justify-center">
@@ -433,7 +435,7 @@ export default function App() {
         </div>
 
         {/* Right Panel: Context & Logs */}
-        <div className="lg:col-span-1 space-y-6 flex flex-col h-full overflow-y-auto pb-20 lg:pb-0">
+        <div className="lg:col-span-1 min-w-0 space-y-6 flex flex-col h-full overflow-y-auto pb-20 lg:pb-0">
            <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
               <h3 className="text-slate-300 font-medium mb-2">Context Awareness</h3>
               <div className="flex flex-wrap gap-2">

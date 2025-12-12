@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, CartesianGrid } from 'recharts';
+import { LineChart, Line, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { EmotionLog, HealthData, Task } from '../types';
 import { Activity, Moon, ListCheck, HeartPulse } from 'lucide-react';
 
@@ -9,20 +9,21 @@ interface HealthWidgetProps {
 
 export const HealthWidget: React.FC<HealthWidgetProps> = ({ data }) => {
   return (
-    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700">
+    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700 w-full">
       <div className="flex items-center gap-2 mb-4">
         <Activity className="text-emerald-400" size={20} />
         <h3 className="text-lg font-semibold text-slate-200">Activity & Health</h3>
       </div>
-      <div className="h-40">
+      <div className="h-40 w-full" style={{ minHeight: '160px' }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data}>
              <Tooltip 
-                contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155' }} 
+                contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155', borderRadius: '8px' }} 
                 itemStyle={{ color: '#e2e8f0' }}
+                cursor={{ stroke: '#475569' }}
              />
-            <Line type="monotone" dataKey="steps" stroke="#10b981" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="heartRate" stroke="#f43f5e" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="steps" stroke="#10b981" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#10b981' }} />
+            <Line type="monotone" dataKey="heartRate" stroke="#f43f5e" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#f43f5e' }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -40,17 +41,18 @@ interface SleepWidgetProps {
 
 export const SleepWidget: React.FC<SleepWidgetProps> = ({ data }) => {
    return (
-    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700">
+    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700 w-full">
       <div className="flex items-center gap-2 mb-4">
         <Moon className="text-indigo-400" size={20} />
         <h3 className="text-lg font-semibold text-slate-200">Sleep Analysis</h3>
       </div>
-      <div className="h-40">
+      <div className="h-40 w-full" style={{ minHeight: '160px' }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
             <Tooltip 
-                contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155' }} 
+                contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155', borderRadius: '8px' }} 
                 itemStyle={{ color: '#e2e8f0' }}
+                cursor={{ fill: '#334155', opacity: 0.4 }}
              />
             <Bar dataKey="sleepHours" fill="#6366f1" radius={[4, 4, 0, 0]} />
           </BarChart>
@@ -69,12 +71,12 @@ interface EmotionWidgetProps {
 
 export const EmotionWidget: React.FC<EmotionWidgetProps> = ({ logs }) => {
   return (
-    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700">
+    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700 w-full">
       <div className="flex items-center gap-2 mb-4">
         <HeartPulse className="text-pink-400" size={20} />
         <h3 className="text-lg font-semibold text-slate-200">Emotional Resonance</h3>
       </div>
-      <div className="space-y-3 max-h-40 overflow-y-auto pr-2">
+      <div className="space-y-3 max-h-40 overflow-y-auto pr-2 custom-scrollbar">
         {logs.length === 0 ? (
           <p className="text-slate-500 text-sm">No emotions logged yet.</p>
         ) : (
@@ -105,12 +107,12 @@ interface TasksWidgetProps {
 
 export const TasksWidget: React.FC<TasksWidgetProps> = ({ tasks, onComplete }) => {
   return (
-    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700 col-span-1 md:col-span-2 lg:col-span-1">
+    <div className="bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700 col-span-1 md:col-span-2 lg:col-span-1 w-full">
       <div className="flex items-center gap-2 mb-4">
         <ListCheck className="text-blue-400" size={20} />
         <h3 className="text-lg font-semibold text-slate-200">Tasks & Automation</h3>
       </div>
-      <div className="space-y-2 max-h-40 overflow-y-auto">
+      <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar">
         {tasks.filter(t => !t.completed).length === 0 ? (
           <p className="text-slate-500 text-sm">All caught up.</p>
         ) : (
